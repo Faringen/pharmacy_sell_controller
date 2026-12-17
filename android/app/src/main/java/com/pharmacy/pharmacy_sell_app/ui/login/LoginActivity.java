@@ -49,7 +49,7 @@ public class LoginActivity extends AppCompatActivity {
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insert) ->{
             Insets bars = insert.getInsets(
                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
-            v.setPadding(16, 0, 16, bars.bottom);
+            v.setPadding(20, 0, 20, bars.bottom);
             return insert;
         });
         etLogin = findViewById(R.id.etLogin);
@@ -88,8 +88,7 @@ public class LoginActivity extends AppCompatActivity {
                     public void onFailure(Call<LoginResponse> call, Throwable t) {
                         setLoading(false);
                         showError("Нет связи с сервером");
-                    }
-                });
+                    }});
     }
 
     private void setLoading(boolean on) {

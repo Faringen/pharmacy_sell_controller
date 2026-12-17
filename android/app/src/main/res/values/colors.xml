@@ -7,4 +7,5 @@
     <color name="text">#10302A</color>
     <color name="muted">#46645B</color>
     <color name="error">#A12D2D</color>
+    <color name="nav_indicator">#C5F3CB</color>
 </resources>

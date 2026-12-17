@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/stockFragment">
+
+    <fragment android:id="@+id/stockFragment"
+        android:name="com.pharmacy.pharmacy_sell_app.ui.stock.StockFragment"/>
+    <fragment android:id="@+id/saleFragment"
+        android:name="com.pharmacy.pharmacy_sell_app.ui.sale.SaleFragment"/>
+    <fragment android:id="@+id/reportsFragment"
+        android:name="com.pharmacy.pharmacy_sell_app.ui.reports.ReportsFragment"/>
+    <fragment android:id="@+id/usersFragment"
+        android:name="com.pharmacy.pharmacy_sell_app.ui.users.UsersFragment"/>
+</navigation>
