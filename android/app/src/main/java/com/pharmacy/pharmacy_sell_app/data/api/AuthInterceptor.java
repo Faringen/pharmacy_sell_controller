@@ -11,7 +11,6 @@ import okhttp3.Response;
 public class AuthInterceptor implements Interceptor {
     private final TokenStorage storage;
 
-
     public AuthInterceptor(TokenStorage storage) {
         this.storage = storage;
     }
@@ -20,7 +19,11 @@ public class AuthInterceptor implements Interceptor {
     public Response intercept(Chain chain) throws IOException {
         Request rq = chain.request();
         String token = storage.getToken();
-        if(token != null) rq.newBuilder().header("Authorization", "Bearer " + token).build();
+        if(token != null) {
+            rq = rq.newBuilder()
+                    .header("Authorization", "Bearer " + token)
+                    .build();
+        }
         return chain.proceed(rq);
     }
 }

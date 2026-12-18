@@ -5,11 +5,13 @@ import android.content.Context;
 import com.pharmacy.pharmacy_sell_app.data.local.TokenStorage;
 
 import okhttp3.OkHttpClient;
+import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
-    private static final String BASE_URL = "http://192.168.3.217:8080/";
+
+    private static final String BASE_URL = "http://192.168.31.49:8080/";
     private static PharmacyApi api;
     public static PharmacyApi get(Context c) {
         if (api == null) {

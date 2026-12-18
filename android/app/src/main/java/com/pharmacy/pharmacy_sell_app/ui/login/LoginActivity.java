@@ -2,9 +2,11 @@ package com.pharmacy.pharmacy_sell_app.ui.login;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -75,6 +77,7 @@ public class LoginActivity extends AppCompatActivity {
                 .enqueue(new Callback<LoginResponse>() {
                     @Override
                     public void onResponse(Call<LoginResponse> call, Response<LoginResponse> r) {
+                        Log.d("Login", "code = " + r.code() + " token = " + (r.body() != null ? r.body().token : "null body"));
                         setLoading(false);
                         if (r.isSuccessful() && r.body() != null) {
                             storage.save(r.body());

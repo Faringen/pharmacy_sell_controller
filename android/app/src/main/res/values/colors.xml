@@ -8,4 +8,6 @@
     <color name="muted">#46645B</color>
     <color name="error">#A12D2D</color>
     <color name="nav_indicator">#C5F3CB</color>
+    <color name="warn_bg">#FDE8D7</color>
+    <color name="warn_text">#9A3F00</color>
 </resources>
