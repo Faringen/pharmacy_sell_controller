@@ -11,4 +11,6 @@
         android:name="com.pharmacy.pharmacy_sell_app.ui.reports.ReportsFragment"/>
     <fragment android:id="@+id/usersFragment"
         android:name="com.pharmacy.pharmacy_sell_app.ui.users.UsersFragment"/>
+    <fragment android:id="@+id/medicineDetailFragment"
+        android:name="com.pharmacy.pharmacy_sell_app.ui.medicine.MedicineDetailFragment"/>
 </navigation>

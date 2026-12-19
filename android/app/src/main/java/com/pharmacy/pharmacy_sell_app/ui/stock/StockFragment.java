@@ -15,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -24,6 +25,7 @@ import com.pharmacy.pharmacy_sell_app.data.local.TokenStorage;
 import com.pharmacy.pharmacy_sell_app.data.model.StockItem;
 import com.pharmacy.pharmacy_sell_app.ui.login.LoginActivity;
 import com.pharmacy.pharmacy_sell_app.util.Resource;
+import com.pharmacy.pharmacy_sell_app.util.Session;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,13 +70,19 @@ public class StockFragment extends Fragment {
             } else if (res.status == Resource.Status.ERROR) {
                 if (res.code == 401) {
                     Toast.makeText(requireContext(), "401: " + res.message, Toast.LENGTH_LONG).show();
-                    logout();
+                    Session.logout(requireActivity());
                 }
                 else showMessage(res.message);
             }
         });
 
         if (vm.getState().getValue() == null) vm.reload();
+
+        adapter.setOnItemClick(item -> {
+            Bundle args = new Bundle();
+            args.putLong("medicineId", item.id);
+            NavHostFragment.findNavController(this).navigate(R.id.medicineDetailFragment, args);
+        });
     }
 
     private void applyFilter() {
@@ -92,11 +100,5 @@ public class StockFragment extends Fragment {
         adapter.submit(new ArrayList<>());
         tvState.setText(text);
         tvState.setVisibility(View.VISIBLE);
-    }
-
-    private void logout() {
-        new TokenStorage(requireContext()).clear();
-        startActivity(new Intent(requireContext(), LoginActivity.class));
-        requireActivity().finish();
     }
 }

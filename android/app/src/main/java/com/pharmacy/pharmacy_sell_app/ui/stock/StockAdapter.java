@@ -22,6 +22,9 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.Holder> {
         notifyDataSetChanged();
     }
 
+    private OnItemClick listener;
+    public void setOnItemClick(OnItemClick l) { listener = l; }
+
     @NonNull @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(parent.getContext())
@@ -45,6 +48,7 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.Holder> {
             h.tvStock.setTextColor(h.itemView.getContext().getColor(R.color.primary));
             h.tvStock.setPadding(0, 0, 0, 0);
         }
+        h.itemView.setOnClickListener(v -> { if (listener != null) listener.onClick(item); });
     }
 
     @Override
@@ -58,5 +62,9 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.Holder> {
             tvMin = v.findViewById(R.id.tvMin);
             tvStock = v.findViewById(R.id.tvStock);
         }
+    }
+
+    public interface OnItemClick {
+        void onClick(StockItem item);
     }
 }
